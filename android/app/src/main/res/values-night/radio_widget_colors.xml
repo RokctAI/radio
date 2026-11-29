@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="radio_widget_surface">#16161C</color>
+    <color name="radio_widget_ink">#FFFFFF</color>
+    <color name="radio_widget_sub">#A0A0A8</color>
+    <color name="radio_widget_chip">#2A2A32</color>
+</resources>
