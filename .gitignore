@@ -70,3 +70,8 @@ lib/
 # can rebrand them. The SDK installer's hash-guard skips any asset a
 # developer has modified (or that it has no record of installing), so
 # rebranded files survive recompose.
+
+# Generated desktop platform folders (recreated by flutter create)
+windows/
+linux/
+macos/
