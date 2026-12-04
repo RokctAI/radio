@@ -19,7 +19,17 @@ subprojects {
                 project.plugins.hasPlugin("com.android.library")) {
             project.android {
                 compileSdkVersion 36
+                // Plugins such as home_widget 0.8.1 pin Java/Kotlin to 1.8,
+                // but inline code from deps built for JVM 11+, which fails
+                // :home_widget:compileReleaseKotlin. Align every module on 17.
+                compileOptions {
+                    sourceCompatibility JavaVersion.VERSION_17
+                    targetCompatibility JavaVersion.VERSION_17
+                }
             }
+        }
+        project.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile).configureEach {
+            compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
         }
     }
 }
