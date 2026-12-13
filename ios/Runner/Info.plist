@@ -48,6 +48,8 @@
 		<key>UIStatusBarHidden</key>
 		<false/>
 	<!-- @sdk-ios-usage-keys-start -->
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Finds TVs and speakers on your Wi-Fi so you can play the station on them.</string>
 	<!-- @sdk-ios-usage-keys-end -->
 	<!-- @sdk-ios-plist-arrays-start -->
 	<key>UIBackgroundModes</key>
