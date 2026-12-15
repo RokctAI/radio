@@ -43,7 +43,7 @@ on:
 jobs:
   release:
     permissions: write-all
-    uses: RokctAI/shared-workflows/.github/workflows/universal-pipeline.yml@e1183e9f0bff7f00ed4f63ef23e51f17a1e7830c # shared-workflows main (reads the pubspec.yaml version on main, installs unzip on Windows)
+    uses: RokctAI/shared-workflows/.github/workflows/universal-pipeline.yml@main # track shared-workflows main, same as build.yml
     with:
       backfill_ai_notes_cutoff_version: ${{ inputs.backfill_ai_notes_cutoff_version }}
       project_type: 'flutter'
