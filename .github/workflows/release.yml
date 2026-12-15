@@ -43,7 +43,7 @@ on:
 jobs:
   release:
     permissions: write-all
-    uses: RokctAI/shared-workflows/.github/workflows/universal-pipeline.yml@18740da00c9d2806e2ba595d3d07db77d3c29155 # shared-workflows main (adds the Dynamic Source Rename stray-package prune to universal-release.yml)
+    uses: RokctAI/shared-workflows/.github/workflows/universal-pipeline.yml@e1183e9f0bff7f00ed4f63ef23e51f17a1e7830c # shared-workflows main (reads the pubspec.yaml version on main, installs unzip on Windows)
     with:
       backfill_ai_notes_cutoff_version: ${{ inputs.backfill_ai_notes_cutoff_version }}
       project_type: 'flutter'
