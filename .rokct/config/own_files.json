@@ -1,0 +1,214 @@
+{
+  "_comment": "Native files Radio keeps its own version of. Every compose compares the rest with the SDKs and stops on an old copy. How it works: The-Rokct-Protocol core/utils/flutter/composer/README.md.",
+  "kotlin_package": "app.radio.fm",
+  "files": {
+    "android/.gitignore": {
+      "template": "b24b3531091953441c728b5962e88b9d24e9b733eaabda7943e0a5b52fcd648f",
+      "why": "Also keeps the signing key out of the repo."
+    },
+    "android/app/build.gradle": {
+      "template": "ea40ec5b47f98c1717d8cf89197ed8720c8bbd8d61bd01602aafe5bf01e6fff9",
+      "why": "Its own package, app.radio.fm, and no Google services file."
+    },
+    "android/app/proguard-rules.pro": {
+      "template": "4cc3fed0fe7ff20cea021683fb400d6ef6f04e5feaa389f45ead9736c2e7085b",
+      "why": "Very small rules of its own. Agent queue item 715 looks at them."
+    },
+    "android/app/src/main/AndroidManifest.xml": {
+      "template": "2b4780c1bfa6ddace629a2fc98cec94ca78be429ba8ca4fc7af56899ee2fd56c",
+      "why": "Holds the lines each composed SDK adds (permissions, activities, receivers) and the app's own entries. Also its own name, and no permissions it has no use for."
+    },
+    "android/app/src/main/kotlin/app/radio/fm/MainActivity.kt": {
+      "template": "b6e13a3c4fb56dedadea1fa6204958adc9e1255ed586f089859cf473fee1fc1d",
+      "why": "Radio's own: playback needs AudioServiceActivity. It registers the SDKs' native parts itself, so a new one in the template needs a line there."
+    },
+    "android/app/src/main/res/drawable-v21/background.png": {
+      "template": "295fab9f50067c7ce1188e2dfda95ca2fddf0d4bff7c6e44de437ac1ef2642ba",
+      "why": "Radio's own start screen."
+    },
+    "android/app/src/main/res/drawable-v21/notification_icon.png": {
+      "template": "ae68180e3a6d2c969770454e2d4d7a1018952b011a8a36fbdbbc33d496ce318b",
+      "why": "Radio's own logo."
+    },
+    "android/app/src/main/res/drawable/background.png": {
+      "template": "295fab9f50067c7ce1188e2dfda95ca2fddf0d4bff7c6e44de437ac1ef2642ba",
+      "why": "Radio's own start screen."
+    },
+    "android/app/src/main/res/drawable/notification_icon.png": {
+      "template": "ae68180e3a6d2c969770454e2d4d7a1018952b011a8a36fbdbbc33d496ce318b",
+      "why": "Radio's own logo."
+    },
+    "android/app/src/main/res/mipmap-hdpi/ic_launcher.png": {
+      "template": "0f8ba640389248ef1042f6ad5e1d227a9cb2289bd806d15deb84889096ecd7ce",
+      "why": "Radio's own logo."
+    },
+    "android/app/src/main/res/mipmap-mdpi/ic_launcher.png": {
+      "template": "12bc7f24da8e062aa53882dfa05f1d47cb89977e1e6f37dbc62354c2efd09550",
+      "why": "Radio's own logo."
+    },
+    "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png": {
+      "template": "e72cd68c4fc86130aa94f3cfa3e5a84afad6ff5a365b25a279ed56059cc3e26a",
+      "why": "Radio's own logo."
+    },
+    "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png": {
+      "template": "b247895d5083646dfd6a8039e990a59d9cd2ee2476540d0b780e7f0be00f9b72",
+      "why": "Radio's own logo."
+    },
+    "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png": {
+      "template": "ac28999aa0f66c0855654e8a0a462a8dcbf0255e0ece057ff63865007aa4513e",
+      "why": "Radio's own logo."
+    },
+    "android/app/src/main/res/values-night-v31/styles.xml": {
+      "template": "7ce5809c52b67acecc67e0d61f0201d822ea8356f752dfc448e20f30f2946bb8",
+      "why": "Radio's own start: black, with the phone's bars showing."
+    },
+    "android/app/src/main/res/values-night/styles.xml": {
+      "template": "b06773e7484b4abded4b8cd067dbfebb39fe85d3e5ff54042d720487acbfb339",
+      "why": "Radio's own start: black, with the phone's bars showing."
+    },
+    "android/app/src/main/res/values-v31/styles.xml": {
+      "template": "5a93f0299ae45b72ffc58b593047773eb926dbd2b46b164e7426e8e65867d263",
+      "why": "Radio's own start: black, with the phone's bars showing."
+    },
+    "android/app/src/main/res/values/strings.xml": {
+      "template": "d4161c550e4a6acefcbda86b5cc8d2701d7cc78dac66b3bca10a5ffd20c37623",
+      "why": "Radio's own app name and Facebook and advert numbers."
+    },
+    "android/app/src/main/res/values/styles.xml": {
+      "template": "92577b5b03b0092dcf299293386819ae5a63ba605f8dbc2c70954cda9dc12f2e",
+      "why": "Radio's own start: black, with the phone's bars showing."
+    },
+    "android/build.gradle": {
+      "template": "46fb8b0aeb9c84c391c7948f8a31d44c71e2cb58ef405aa9e0f11113d52b471f",
+      "why": "Radio's own build set-up: no Google services plugin."
+    },
+    "android/gradle.properties": {
+      "template": "d853bae3fb8b8bae0204765148655611268c7e6bc050a88b59f4a933e00e2fcf",
+      "why": "Radio's own build set-up: no Google services plugin."
+    },
+    "android/settings.gradle": {
+      "template": "65dcc42dd2d8cd8cf0e71ce2715c8faaa854a8e1ec19e565f33145625dda0217",
+      "why": "Radio's own build set-up: no Google services plugin."
+    },
+    "ios/.gitignore": {
+      "template": "83a3f5f8be2050c5003fe361e2086d79ee0cfe7d3fc3be82504a940e897b9439",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Podfile": {
+      "template": "839b5d462e0fb36812235f1ba15da6b763b049caa59adb066f16ffad7223159d",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner.xcodeproj/project.pbxproj": {
+      "template": "34f1ab7574820c1e145c0e0f93a6226a296b565a7d068e4fb5e3ce0d08c58c19",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme": {
+      "template": "e3f54895b58046666249438ec61f298ba1601470d710751b775e5bc3e339c96a",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner.xcworkspace/contents.xcworkspacedata": {
+      "template": "465e6de5660384eb6832e8078920ba6cd5305c445cb29a24a86a2fda4aa6b67e",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner/AppDelegate.swift": {
+      "template": "d00902a0dbdc2164257beecc44c5e08ede94aa28937ead23a434d1e4f99efe15",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon-20@2x.png": {
+      "template": "861c61cc8dd6156a83401372491d1cd93035f131b2684095e60eede5f0708fd7",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon-20@2x~ipad.png": {
+      "template": "861c61cc8dd6156a83401372491d1cd93035f131b2684095e60eede5f0708fd7",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon-20@3x.png": {
+      "template": "528f14a6816ae22634bad4078a11f715b873c921a8f3315e08b1057fd8ee48c3",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon-20~ipad.png": {
+      "template": "a0c937902a099fc419c543ccedd9b5ba71ba4b1b943f20ed4825023b94db8443",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon-29.png": {
+      "template": "284157c3b2f39539213ceee4d320ff36d246d45c7b01aa18f803cea77e8c15b9",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon-29@2x.png": {
+      "template": "86564054a389d4cc0ba55fbbbbed9abc90e28fc65d3ec991554313e5fee5620d",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon-29@2x~ipad.png": {
+      "template": "86564054a389d4cc0ba55fbbbbed9abc90e28fc65d3ec991554313e5fee5620d",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon-29@3x.png": {
+      "template": "49da634e2e0973688d17d9e29336121a8ca70a09c4dd3c34ed77b170eeb41275",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon-29~ipad.png": {
+      "template": "284157c3b2f39539213ceee4d320ff36d246d45c7b01aa18f803cea77e8c15b9",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon-40@2x.png": {
+      "template": "1e5bbb9a7eac229785c376f4751c792c3dd7eb65c1c06fc5111a4562a46c8d48",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon-40@2x~ipad.png": {
+      "template": "1e5bbb9a7eac229785c376f4751c792c3dd7eb65c1c06fc5111a4562a46c8d48",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon-40@3x.png": {
+      "template": "d276989eba0a24e88934f75154705430bb58c011be0eef796587e9ed718b9f4e",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon-40~ipad.png": {
+      "template": "861c61cc8dd6156a83401372491d1cd93035f131b2684095e60eede5f0708fd7",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon-60@2x~car.png": {
+      "template": "d276989eba0a24e88934f75154705430bb58c011be0eef796587e9ed718b9f4e",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon-60@3x~car.png": {
+      "template": "3db58f0d0fa7ab3832bb3803ebd3db05324aba5fb7de6e8dffd4ab9267d52365",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon-83.5@2x~ipad.png": {
+      "template": "74275c837cba3a27b8c99e8870da0ea8a33adaff45aae3c8d3ee90b9bcc8edc4",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon@2x.png": {
+      "template": "d276989eba0a24e88934f75154705430bb58c011be0eef796587e9ed718b9f4e",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon@2x~ipad.png": {
+      "template": "ca4a3d0f1cbdf93b5050bec235256dd708af7c82f13d77743888cec1c226c27a",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon@3x.png": {
+      "template": "3db58f0d0fa7ab3832bb3803ebd3db05324aba5fb7de6e8dffd4ab9267d52365",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon~ios-marketing.png": {
+      "template": "16c5f137cca12778e8a550948fe07d97037c0ea08c3c4a58c7c3cc7c45d20197",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/AppIcon~ipad.png": {
+      "template": "34d3396067fc3de0d17e69e380fe2f4848b9534dbe8704d71799eed9fd11c4ca",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json": {
+      "template": "e30deaa1fc4f632b2d75ee85989cda641f45056e6e997ed40dfd4246d33a5c62",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner/Assets.xcassets/LaunchBackground.imageset/background.png": {
+      "template": "295fab9f50067c7ce1188e2dfda95ca2fddf0d4bff7c6e44de437ac1ef2642ba",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    },
+    "ios/Runner/Info.plist": {
+      "template": "c22ccfceecf4f3d90ba495832ebfd31df4674855ffc851e626e4e24c6cfeac99",
+      "why": "Radio's own iPhone project, a first copy from before the SDKs had one. No iPhone app is built from it yet: compare the whole folder before the first one."
+    }
+  }
+}

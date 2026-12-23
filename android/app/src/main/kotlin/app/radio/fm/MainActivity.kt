@@ -1,6 +1,6 @@
 package app.radio.fm
 
-import io.flutter.embedding.android.FlutterActivity
+import android.content.Intent
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import com.ryanheise.audioservice.AudioServiceActivity
@@ -17,10 +17,32 @@ class MainActivity : AudioServiceActivity() {
     // registers this same channel, whatever its applicationId.
     private val channelName = "rokct.radio/app_background"
 
+    // The update notification tapped while the app is open comes in here.
+    // Kept as the activity's intent, where UpdateWatchBridge looks for it.
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.getBooleanExtra(UpdateWatchBridge.EXTRA_OPEN_UPDATE, false)) setIntent(intent)
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        val messenger = flutterEngine.dartExecutor.binaryMessenger
 
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, channelName)
+        // base_sdk's and comms_sdk's native parts, as base_sdk's MainActivity
+        // registers them. The composer puts them next to this file, because
+        // the release build keeps only this folder (kotlin_package in
+        // .rokct/config/own_files.json; agent queue items 310 and 311).
+        // Physical RAM lookup for base_sdk's MemoryPressureService.
+        DeviceMemoryBridge.register(messenger, applicationContext)
+        // Installs a downloaded update APK (base_sdk NewVersionSheet).
+        ApkInstallBridge.register(messenger, this)
+        // Looks about twice a day for a new version while the app is closed
+        // and says so in a notification (base_sdk NewVersionWatch).
+        UpdateWatchBridge.register(messenger, this)
+        // Notifications show the app's own logo (comms_sdk).
+        NotifyLook.register(messenger, this)
+
+        MethodChannel(messenger, channelName)
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     "minimize" -> {

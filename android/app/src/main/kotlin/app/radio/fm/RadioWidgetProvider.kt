@@ -6,7 +6,7 @@
 // key events to audio_service's MediaButtonReceiver, so they drive the same
 // media session as the notification and the car; the text and logo come
 // from what RadioHomeWidget (Dart) saved through home_widget.
-package com.rokct.radio
+package app.radio.fm
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
