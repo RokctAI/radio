@@ -12,14 +12,15 @@ home SDK.
 Styled stills from the committed guided tour - regenerated on every
 tour run, so new screens appear here automatically.
 
-| Radio Player | | |
+| Radio Player | Radio Play | |
 | :---: | :---: | :---: |
-| ![Radio Player][s01] | | |
+| ![Radio Player][s01] | ![Radio Play][s02] | |
 
 The full tour lives in the [feature guide](marketing/tour/feature-guide.md),
 with walkthrough videos alongside it in [`marketing/tour/`](marketing/tour).
 
 [s01]: marketing/tour/store/01-radio_player.png
+[s02]: marketing/tour/store/02-radio_play.png
 <!-- @generated-tour-gallery-end -->
 
 <!-- @generated-render-strip-start -->

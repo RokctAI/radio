@@ -12,3 +12,10 @@ Can you handle the Heat?
 
 Musina FM opens into the player - artwork, track and transport one tap from on
 air, stations fanned above the now-playing pill.
+
+## 2. Press play
+
+![Press play](screenshots/02-radio_play.png)
+
+One tap and the station is on air - it keeps playing on the lock screen with the
+app closed.
