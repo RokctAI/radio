@@ -12,7 +12,7 @@
     },
     "android/app/proguard-rules.pro": {
       "template": "4cc3fed0fe7ff20cea021683fb400d6ef6f04e5feaa389f45ead9736c2e7085b",
-      "why": "Very small rules of its own. Agent queue item 715 looks at them."
+      "why": "Very small rules of its own. Agent queue item 734 looks at them."
     },
     "android/app/src/main/AndroidManifest.xml": {
       "template": "2b4780c1bfa6ddace629a2fc98cec94ca78be429ba8ca4fc7af56899ee2fd56c",
