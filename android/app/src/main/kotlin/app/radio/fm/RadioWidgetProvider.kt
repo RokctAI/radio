@@ -6,7 +6,7 @@
 // key events to audio_service's MediaButtonReceiver, so they drive the same
 // media session as the notification and the car; the text and logo come
 // from what RadioHomeWidget (Dart) saved through home_widget.
-package com.rokct.radio
+package app.radio.fm
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
@@ -14,11 +14,11 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.view.KeyEvent
 import android.view.View
 import android.widget.RemoteViews
-import es.antonborri.home_widget.HomeWidgetLaunchIntent
 import es.antonborri.home_widget.HomeWidgetProvider
 import java.io.File
 
@@ -39,8 +39,15 @@ class RadioWidgetProvider : HomeWidgetProvider() {
             val live = widgetData.getString("radio_live_label", null) ?: "LIVE"
             val next = widgetData.getString("radio_next_label", null) ?: "Next favourite"
 
+            // Put on the home screen before anything was ever played: the app's
+            // name, and nothing that says it is on air.
+            val name = context.applicationInfo.loadLabel(context.packageManager)
             views.setTextViewText(res(context, "radio_widget_live", "id"), "● $live")
-            views.setTextViewText(res(context, "radio_widget_title", "id"), title.ifEmpty { station })
+            views.setViewVisibility(
+                res(context, "radio_widget_live", "id"),
+                if (station.isEmpty()) View.INVISIBLE else View.VISIBLE,
+            )
+            views.setTextViewText(res(context, "radio_widget_title", "id"), title.ifEmpty { station.ifEmpty { name } })
             views.setTextViewText(res(context, "radio_widget_subtitle", "id"), subtitle)
             views.setTextViewText(res(context, "radio_widget_logo_name", "id"), station)
             views.setTextViewText(res(context, "radio_widget_next", "id"), "⏭  $next")
@@ -52,7 +59,7 @@ class RadioWidgetProvider : HomeWidgetProvider() {
 
             val art = widgetData.getString("radio_art_path", null)
             val bitmap = art?.let { File(it) }?.takeIf { it.exists() }
-                ?.let { BitmapFactory.decodeFile(it.path) }
+                ?.let { small(it.path) }
             if (bitmap != null) {
                 views.setImageViewBitmap(res(context, "radio_widget_logo", "id"), bitmap)
                 views.setViewVisibility(res(context, "radio_widget_logo_name", "id"), View.GONE)
@@ -71,18 +78,30 @@ class RadioWidgetProvider : HomeWidgetProvider() {
             )
             // No launcher activity found: skip only the open-app tap, still
             // fill the widget.
-            val launcher = context.packageManager
-                .getLaunchIntentForPackage(context.packageName)
-                ?.component?.className
-                ?.let { runCatching { Class.forName(it) }.getOrNull() }
-            if (launcher != null) {
-                val open = HomeWidgetLaunchIntent.getActivity(context, launcher)
+            context.packageManager.getLaunchIntentForPackage(context.packageName)?.let {
+                val open = PendingIntent.getActivity(
+                    context,
+                    3,
+                    it,
+                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+                )
                 views.setOnClickPendingIntent(res(context, "radio_widget_logo", "id"), open)
                 views.setOnClickPendingIntent(res(context, "radio_widget_text", "id"), open)
             }
 
             appWidgetManager.updateAppWidget(id, views)
         }
+    }
+
+    // Android refuses a widget whose pictures take more memory than about one
+    // and a half screens, and the app would close itself. The logo shows at
+    // 96dp, so a big one is read smaller.
+    private fun small(path: String): Bitmap? {
+        val size = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(path, size)
+        var step = 1
+        while (minOf(size.outWidth, size.outHeight) / (step * 2) >= 384) step *= 2
+        return BitmapFactory.decodeFile(path, BitmapFactory.Options().apply { inSampleSize = step })
     }
 
     // The host app's R class lives in its own package (unknown to this

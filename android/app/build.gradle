@@ -67,6 +67,15 @@ flutter {
 }
 
 dependencies {
+    // Base class of base_sdk's JuvoApplication, which is composed into this
+    // app's package with the other native parts
+    implementation 'androidx.multidex:multidex:2.0.1'
+
+    // The background release check behind UpdateWatchBridge (base_sdk
+    // NewVersionWatch): Android's own job scheduler, which runs it about
+    // twice a day with a network, also after a restart, without the app open.
+    implementation 'androidx.work:work-runtime:2.10.1'
+
     // Restore Credentials (Zero-Tap Sign-In), which Play requires from
     // April 2027. Declared explicitly rather than left to the transitive
     // 1.2.0-rc01 that play-services-auth 21.2.0 drags in: the RestoreCredential

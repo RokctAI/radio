@@ -66,7 +66,9 @@
                 android:textSize="13sp" />
         </LinearLayout>
 
-        <Space
+        <!-- A FrameLayout, not a Space: Android draws only its own short list of
+             views in a widget, and an empty one keeps the buttons at the foot. -->
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1" />
