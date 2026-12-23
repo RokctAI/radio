@@ -120,7 +120,6 @@ dependencies:
   flutter_facebook_auth: ^7.0.0
 
   #firebase:
-  firebase_dynamic_links: ^6.0.5
   firebase_messaging: ^15.1.0
   firebase_core: ^3.10.0
   firebase_auth: ^5.4.0
